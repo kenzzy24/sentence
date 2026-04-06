@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentence Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-xl rounded-2xl p-6 w-full max-w-md">
+      <h1 class="text-2xl font-bold text-center mb-4">Sentence Analyzer</h1>
+
+      <input
+        id="sentenceInput"
+        type="text"
+        placeholder="Enter a sentence ending with '.'"
+        class="w-full border rounded-lg p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+
+      <button
+        onclick="analyzeSentence()"
+        class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition"
+      >
+        Analyze
+      </button>
+
+      <div class="mt-6 space-y-2 text-gray-700">
+        <p><strong>Length:</strong> <span id="length">0</span></p>
+        <p><strong>Words:</strong> <span id="words">0</span></p>
+        <p><strong>Vowels:</strong> <span id="vowels">0</span></p>
+      </div>
+    </div>
+
+    <script>
+      function analyzeSentence() {
+        let sentence = document.getElementById("sentenceInput").value;
+
+        let length = 0;
+        let words = 1;
+        let vowels = 0;
+
+        for (let i = 0; i < sentence.length; i++) {
+          let char = sentence[i];
+
+          length++;
+
+          if (char === " ") {
+            words++;
+          }
+
+          if ("aeiouAEIOU".includes(char)) {
+            vowels++;
+          }
+
+          if (char === ".") {
+            break;
+          }
+        }
+
+        document.getElementById("length").textContent = length;
+        document.getElementById("words").textContent = sentence.trim()
+          ? words
+          : 0;
+        document.getElementById("vowels").textContent = vowels;
+      }
+    </script>
+  </body>
+</html>
